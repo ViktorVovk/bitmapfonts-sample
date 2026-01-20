@@ -1,25 +1,16 @@
-import { Assets, BitmapFont } from "pixi.js";
+import { Assets, extensions, loadKTX, loadDDS } from "pixi.js";
+
+// Initialize compressed textures support
+extensions.add(loadKTX, loadDDS);
 
 const assetsCompressionPath = "assets/compression"
 
 export const loadFonts = async () => {
-  // Load first font (automatic texture loading)
+  // Load first font (automatic texture loading with PNG)
   const font1 = await Assets.load(`${assetsCompressionPath}/sample_font1.fnt`);
   
-  // Try loading compressed texture with fallback to PNG
-  let font2Texture;
-  try {
-    font2Texture = await Assets.load(`${assetsCompressionPath}/sample_font2.bc7.dds`);
-  } catch (e1) {
-    font2Texture = await Assets.load(`${assetsCompressionPath}/sample_font2.png`);
-  }
-  
-  // Load font data as text
-  const font2Response = await fetch(`${assetsCompressionPath}/sample_font2.fnt`);
-  const font2Text = await font2Response.text();
-  
-  // Install font
-  const font2 = BitmapFont.install(font2Text, font2Texture);
+  // Load second font (will use ASTC texture from .fnt file)
+  const font2 = await Assets.load(`${assetsCompressionPath}/sample_font2.fnt`);
 
   return {
     font1,

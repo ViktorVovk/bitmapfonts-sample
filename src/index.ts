@@ -9,9 +9,12 @@ function getRootCanvas(): HTMLCanvasElement {
   throw new Error("Please provide HTMLCanvasElement node!!!");
 }
 
-const app = new Application({
-  view: getRootCanvas(),
-  backgroundColor: 0x121233,
+// Initialize app with async init for v8
+const app = new Application();
+
+await app.init({
+  canvas: getRootCanvas(),
+  background: 0x121233,
   autoStart: true,
 });
 
@@ -41,9 +44,12 @@ function generateRandomSentence(): string {
 let firstContainer: Container | null = new Container();
 
 for (let i = 0; i < 10; i++) {
-  const text = new BitmapText(generateRandomSentence(), {
-    fontName: font1.font,
-    fontSize: 24,
+  const text = new BitmapText({
+    text: generateRandomSentence(),
+    style: {
+      fontFamily: font1.fontFamily,
+      fontSize: 24,
+    }
   });
   
   text.x = 50;
@@ -81,9 +87,12 @@ button.addEventListener("click", () => {
     ];
     
     for (let i = 0; i < 3; i++) {
-      const text = new BitmapText(texts[i], {
-        fontName: font2.font,
-        fontSize: 40,
+      const text = new BitmapText({
+        text: texts[i],
+        style: {
+          fontFamily: font2.fontFamily,
+          fontSize: 40,
+        }
       });
       
       text.x = 100;

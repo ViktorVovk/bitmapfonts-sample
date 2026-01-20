@@ -16,6 +16,6 @@
   "dependencies": {
     "@assetpack/core": "^1.7.0",
     "@pixi/compressed-textures": "^7.4.3",
-    "pixi.js": "^7.4.3"
+    "pixi.js": "^8.15.0"
   }
 }

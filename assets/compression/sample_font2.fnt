@@ -1,6 +1,6 @@
 info face="FontCreator_undefined" font="Myriad Pro" fontStyle="Bold" size="80" bold=0 italic=0 charset="" unicode=0 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1
 common lineHeight=102 base=51 scaleW=512 scaleH=284 pages=1 packed=0
-page id=0 file="sample_font2.png"
+page id=0 file="sample_font2.bc7.dds"
 chars count=38
 char id=48 x=149 y=64 width=38 height=59 xoffset=4 yoffset=21 xadvance=45 page=0 chnl=0 letter="0"
 char id=49 x=360 y=10 width=24 height=57 xoffset=4 yoffset=22 xadvance=41 page=0 chnl=0 letter="1"
